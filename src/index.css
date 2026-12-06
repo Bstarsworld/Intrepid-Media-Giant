@@ -1,77 +1,31 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Syne', sans-serif;
-    letter-spacing: -0.02em;
-  }
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
+@theme {
+  --color-ink: #09090a;
+  --color-coal: #121214;
+  --color-ivory: #f3efe7;
+  --color-gold: #c9a45c;
+  --color-gold-soft: #e2c98f;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Futuristic Green Tech & Glassmorphic Utilities */
-.glass-panel {
-  background: rgba(7, 18, 12, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
+html { scroll-behavior: smooth; background: #09090a; }
+body { background: #09090a; color: #f3efe7; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(201, 164, 92, .35); color: #fff; }
 
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* film grain over everything (very fine) */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
 }
+@keyframes grain { 0% { transform: translate(0, 0) } 25% { transform: translate(-3%, 2%) } 50% { transform: translate(2%, -3%) } 75% { transform: translate(-2%, -1%) } 100% { transform: translate(0, 0) } }
 
-.glass-panel-hover:hover {
-  background: rgba(10, 26, 18, 0.88);
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 0 35px -8px rgba(16, 185, 129, 0.25);
-}
+.marquee { animation: marquee 48s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
 
-.neon-glow-green {
-  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.5);
-}
-
-.neon-glow-emerald {
-  box-shadow: 0 0 30px -4px rgba(16, 185, 129, 0.6);
-}
-
-.neon-glow-amber {
-  box-shadow: 0 0 25px -4px rgba(245, 158, 11, 0.4);
-}
-
-.neon-border-green {
-  border-color: rgba(16, 185, 129, 0.55);
-  box-shadow: inset 0 0 15px rgba(16, 185, 129, 0.18), 0 0 22px rgba(16, 185, 129, 0.28);
-}
-
-/* Subtle cinematic grid & noise overlay with emerald tint */
-.bg-grid-cinema {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
-}
-
-.bg-radial-glow {
-  background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.08) 35%, rgba(0, 255, 136, 0.03) 60%, transparent 80%);
-}
-
-/* Smooth custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #030705;
-}
-::-webkit-scrollbar-thumb {
-  background: #132a1e;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
-}
+.gold-text { background: linear-gradient(100deg, #b8914a 0%, #f1dca8 45%, #c9a45c 60%, #8f6f33 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .marquee, .grain::after { animation: none; } }
